@@ -183,16 +183,18 @@ const chC=Highcharts.chart('chC',base('bar',{xAxis:{categories:['Bekasi–Cikara
  yAxis:{min:-80,max:0,title:{text:null},labels:{enabled:false},gridLineWidth:0,plotLines:[{value:0,width:1.5,color:'#14213D',dashStyle:'Dash'}]},
  plotOptions:{series:{pointWidth:18,dataLabels:lbl('13px','#8C1C2E',v=>'−'+Math.abs(v)+' perjalanan')}},
  series:[{data:[0],color:'#8C1C2E'}]}));
-const set=(c,i,d,dur)=>c.series[i].setData(d,true,dur?{duration:dur}:false);
+const set=(c,i,d,dur)=>c.series[i].setData(d,true,dur?{duration:dur*1.33}:false);
+$$('.nrow svg').forEach(sv=>{const n=sv.querySelectorAll('circle').length;sv.removeAttribute('viewBox');sv.removeAttribute('preserveAspectRatio');
+ sv.innerHTML='<line x1="1.5%" x2="98.5%" y1="7" y2="7" stroke="#14213D" stroke-width="2"/>'+Array.from({length:n},(_,i)=>`<circle cx="${1.5+i*97/(n-1)}%" cy="7" r="3.5" fill="#fff" stroke="#14213D" stroke-width="1.5"/>`).join('')+'<rect class="tr" x="1.5%" y="3" width="16" height="8" rx="2" fill="#1F3C88"/>'});
 // timeline
 const mq=matchMedia('(max-width:820px)'),panels=$$('.panel');
 const focus=ids=>panels.forEach(p=>{const on=ids.includes(p.id);gsap.to(p,{autoAlpha:on?1:0,duration:.4,delay:on?.4:0,overwrite:true})});
 const step=i=>$$('.st').forEach((e,j)=>e.classList.toggle('on',j<=i));
 const cnt=(id,a,b,dur,at)=>{const o={v:a};tl.fromTo(o,{v:a},{v:b,duration:dur,ease:'power1.inOut',onUpdate:()=>$(id).textContent=fmt(o.v)},at)};
 const reset=()=>{[chA,chB,chC].forEach(c=>c.series.forEach(se=>se.setData(se.data.map(()=>0),true,false)));$('#n1').textContent='1.065';$('#n2').textContent='1.032';$('#n4').textContent='89';step(-1)};
-const tl=gsap.timeline({repeat:-1,defaults:{ease:'power2.out'},onRepeat:reset});
+const tl=gsap.timeline({repeat:-1,timeScale:.75,defaults:{ease:'power2.out'},onRepeat:reset});
 const up=(sel,at,o={})=>tl.fromTo(sel,{autoAlpha:0,y:14},{autoAlpha:1,y:0,duration:.7,...o},at);
-tl.fromTo('#stage',{autoAlpha:0},{autoAlpha:1,duration:.5},0).fromTo('#bar',{scaleX:0},{scaleX:1,duration:30,ease:'none'},0);
+tl.fromTo('#stage',{autoAlpha:0},{autoAlpha:1,duration:.5},0).fromTo('#bar',{scaleX:0},{scaleX:1,duration:40,ease:'none'},0);
 // Scene 1
 tl.call(()=>{focus(['C']);step(0)},null,.2);
 up('#h1a',.3);gsap.set('#h1b',{autoAlpha:0});
@@ -217,7 +219,7 @@ tl.call(()=>{focus(['C']);step(2)},null,9)
  .to('#ill',{autoAlpha:0,duration:.01},9).fromTo('#net',{autoAlpha:0},{autoAlpha:1,duration:.4},9.4);
 [['#rA',9.5,[.45,.85,1.25]],['#rB',11,[.4,.8]],['#rC',12.4,[.4]]].forEach(([r,at,ds])=>{
  up(r,at,{duration:.5});
- tl.fromTo(r+' .tr',{x:0},{x:272,duration:3,ease:'power1.inOut'},at+.2);
+ tl.fromTo(r+' .tr',{attr:{x:'1.5%'}},{attr:{x:'95%'},duration:3,ease:'power1.inOut'},at+.2);
  up(r+' .nd>div',at+.4,{stagger:.4,duration:.5});});
 // Scene 4
 tl.call(()=>{focus(['R']);step(3)},null,14)
@@ -242,6 +244,7 @@ tl.call(()=>{focus(['C']);step(5)},null,25)
  .fromTo('#cl6',{autoAlpha:1},{autoAlpha:1,duration:.01},25)
  .fromTo('.c6',{autoAlpha:0,y:14},{autoAlpha:1,y:0,duration:.7,stagger:1.2},25.8)
  .to('#stage',{autoAlpha:0,duration:.8},30);
+[24.7,20.8,13.7,8.9,3.9].forEach(b=>tl.shiftChildren(2,true,b));
 const pp=$('#pp');
 const toggle=()=>{const p=!tl.paused();tl.paused(p);pp.classList.toggle('paused',p);pp.setAttribute('aria-label',p?'Putar animasi':'Jeda animasi')};
 pp.addEventListener('click',toggle);
